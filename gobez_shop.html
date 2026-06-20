@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gobez — Shop All Drops</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #080808; color: #f0f0f0; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; }
+
+    /* NAV */
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-bottom: 0.5px solid #1e1e1e; position: sticky; top: 0; background: #080808; z-index: 100; }
+    .logo { font-size: 20px; font-weight: 500; letter-spacing: 8px; color: #f0f0f0; text-transform: uppercase; text-decoration: none; }
+    .nav-right { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-link { font-size: 12px; color: #555; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: color 0.2s; }
+    .nav-link:hover { color: #f0f0f0; }
+    .nav-link.active { color: #f0f0f0; }
+    .cart-btn { background: #f0f0f0; color: #080808; border: none; padding: 6px 14px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+    .cart-count { background: #ff3b3b; color: #fff; border-radius: 50%; width: 16px; height: 16px; font-size: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+    /* TICKER */
+    .ticker { background: #111; border-bottom: 0.5px solid #1e1e1e; overflow: hidden; padding: 0.5rem 0; }
+    .ticker-inner { display: flex; gap: 3rem; white-space: nowrap; animation: scroll-ticker 18s linear infinite; }
+    .ticker-item { font-size: 11px; letter-spacing: 2px; color: #444; text-transform: uppercase; flex-shrink: 0; }
+    .ticker-item span { color: #f0f0f0; }
+    @keyframes scroll-ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* REWARD BAR */
+    .reward-bar { background: #0f0f0f; border-bottom: 0.5px solid #1e1e1e; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .rb-label { font-size: 11px; letter-spacing: 2px; color: #555; text-transform: uppercase; white-space: nowrap; }
+    .rb-track-wrap { flex: 1; min-width: 160px; }
+    .rb-track { background: #1a1a1a; border-radius: 2px; height: 3px; }
+    .rb-fill { background: #f0f0f0; height: 3px; border-radius: 2px; width: 73%; transition: width 1.5s ease; }
+    .rb-meta { display: flex; justify-content: space-between; font-size: 11px; color: #444; margin-top: 4px; }
+    .rb-meta strong { color: #f0f0f0; }
+    .rb-prize { font-size: 14px; font-weight: 500; color: #f0f0f0; white-space: nowrap; }
+    .rb-prize span { font-size: 11px; color: #444; font-weight: 400; margin-left: 6px; }
+
+    /* PAGE HEADER */
+    .page-header { padding: 2.5rem 2rem 1.5rem; border-bottom: 0.5px solid #1a1a1a; }
+    .page-title { font-size: 32px; font-weight: 500; letter-spacing: -1px; color: #f0f0f0; margin-bottom: 0.5rem; }
+    .page-sub { font-size: 13px; color: #555; }
+
+    /* FILTERS */
+    .filters { padding: 1rem 2rem; border-bottom: 0.5px solid #1a1a1a; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+    .filter-label { font-size: 11px; color: #444; letter-spacing: 2px; text-transform: uppercase; margin-right: 0.5rem; }
+    .filter-btn { background: transparent; border: 0.5px solid #2a2a2a; color: #555; padding: 6px 14px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: all 0.2s; }
+    .filter-btn:hover, .filter-btn.active { background: #f0f0f0; color: #080808; border-color: #f0f0f0; }
+    .sort-wrap { margin-left: auto; }
+    .sort-select { background: #111; border: 0.5px solid #2a2a2a; color: #555; padding: 6px 14px; font-size: 11px; letter-spacing: 1px; border-radius: 2px; cursor: pointer; outline: none; }
+
+    /* GRID */
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1px; background: #1a1a1a; margin: 0; }
+    .product-card { background: #080808; cursor: pointer; transition: background 0.2s; position: relative; }
+    .product-card:hover { background: #0f0f0f; }
+    .product-card:hover .card-cta { opacity: 1; }
+    .card-img { aspect-ratio: 1; background: #111; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #1e1e1e; position: relative; overflow: hidden; }
+    .card-badge { position: absolute; top: 12px; left: 12px; font-size: 9px; letter-spacing: 2px; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; font-weight: 500; }
+    .badge-live { background: #ff3b3b; color: #fff; }
+    .badge-sold { background: #1a1a1a; color: #444; }
+    .badge-new { background: #f0f0f0; color: #080808; }
+    .card-stock-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #1a1a1a; }
+    .card-stock-fill { height: 2px; background: #f0f0f0; transition: width 0.3s; }
+    .card-cta { position: absolute; bottom: 12px; right: 12px; background: #f0f0f0; color: #080808; border: none; padding: 6px 14px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; font-weight: 500; opacity: 0; transition: opacity 0.2s; }
+    .card-body { padding: 1rem; border-top: 0.5px solid #141414; }
+    .card-creator { font-size: 10px; color: #444; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .card-name { font-size: 14px; color: #ccc; margin-bottom: 8px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .card-price { font-size: 14px; font-weight: 500; color: #f0f0f0; }
+    .card-left { font-size: 10px; color: #ff3b3b; letter-spacing: 1px; text-transform: uppercase; }
+    .card-left.plenty { color: #444; }
+
+    /* EMPTY STATE */
+    .empty { padding: 4rem 2rem; text-align: center; color: #333; }
+    .empty i { font-size: 48px; display: block; margin-bottom: 1rem; }
+    .empty p { font-size: 13px; letter-spacing: 1px; }
+
+    /* CHECKOUT MODAL OVERLAY */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; align-items: center; justify-content: center; padding: 1rem; }
+    .overlay.open { display: flex; }
+    .modal { background: #0f0f0f; border: 0.5px solid #2a2a2a; border-radius: 12px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 0.5px solid #1e1e1e; }
+    .modal-title { font-size: 16px; font-weight: 500; color: #f0f0f0; letter-spacing: -0.5px; }
+    .modal-close { background: none; border: none; color: #555; font-size: 20px; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; transition: color 0.2s; }
+    .modal-close:hover { color: #f0f0f0; }
+    .modal-body { padding: 1.5rem; }
+
+    /* PRODUCT SUMMARY IN MODAL */
+    .order-summary { background: #141414; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: center; }
+    .order-thumb { width: 56px; height: 56px; background: #1a1a1a; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #2a2a2a; flex-shrink: 0; }
+    .order-info { flex: 1; }
+    .order-name { font-size: 14px; color: #ccc; margin-bottom: 2px; }
+    .order-creator { font-size: 11px; color: #444; letter-spacing: 1px; text-transform: uppercase; }
+    .order-price { font-size: 16px; font-weight: 500; color: #f0f0f0; }
+
+    /* FORM */
+    .form-section { margin-bottom: 1.5rem; }
+    .form-section-title { font-size: 11px; letter-spacing: 3px; color: #555; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 0.5px solid #1e1e1e; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-size: 11px; color: #555; letter-spacing: 1px; text-transform: uppercase; }
+    .form-input { background: #141414; border: 0.5px solid #2a2a2a; color: #f0f0f0; padding: 0.75rem 1rem; font-size: 13px; border-radius: 4px; outline: none; transition: border-color 0.2s; }
+    .form-input:focus { border-color: #555; }
+    .form-input::placeholder { color: #333; }
+    .form-select { background: #141414; border: 0.5px solid #2a2a2a; color: #f0f0f0; padding: 0.75rem 1rem; font-size: 13px; border-radius: 4px; outline: none; cursor: pointer; appearance: none; }
+    .size-grid { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .size-btn { background: #141414; border: 0.5px solid #2a2a2a; color: #555; padding: 8px 14px; font-size: 12px; border-radius: 2px; cursor: pointer; transition: all 0.2s; letter-spacing: 1px; }
+    .size-btn:hover { border-color: #555; color: #f0f0f0; }
+    .size-btn.selected { background: #f0f0f0; color: #080808; border-color: #f0f0f0; }
+
+    /* PAYMENT */
+    .payment-methods { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .payment-option { background: #141414; border: 0.5px solid #2a2a2a; border-radius: 4px; padding: 0.85rem 1rem; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: border-color 0.2s; }
+    .payment-option.selected { border-color: #f0f0f0; }
+    .payment-radio { width: 16px; height: 16px; border-radius: 50%; border: 0.5px solid #444; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .payment-radio.checked { border-color: #f0f0f0; }
+    .payment-radio.checked::after { content: ''; width: 8px; height: 8px; background: #f0f0f0; border-radius: 50%; }
+    .payment-name { font-size: 13px; color: #ccc; }
+    .payment-desc { font-size: 11px; color: #444; margin-left: auto; }
+
+    /* ORDER TOTAL */
+    .order-total { background: #141414; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; }
+    .total-row { display: flex; justify-content: space-between; font-size: 13px; color: #555; margin-bottom: 6px; }
+    .total-row.final { color: #f0f0f0; font-weight: 500; font-size: 15px; padding-top: 8px; border-top: 0.5px solid #1e1e1e; margin-top: 8px; margin-bottom: 0; }
+
+    /* REWARD NOTICE */
+    .reward-notice { background: #111; border: 0.5px solid #2a2a2a; border-radius: 4px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; gap: 10px; align-items: flex-start; }
+    .reward-notice i { color: #f0f0f0; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .reward-notice p { font-size: 12px; color: #555; line-height: 1.6; }
+    .reward-notice strong { color: #f0f0f0; }
+
+    .submit-btn { width: 100%; background: #f0f0f0; color: #080808; border: none; padding: 1rem; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; border-radius: 4px; cursor: pointer; font-weight: 500; transition: background 0.2s; }
+    .submit-btn:hover { background: #ccc; }
+
+    /* SUCCESS STATE */
+    .success-screen { display: none; padding: 3rem 1.5rem; text-align: center; }
+    .success-screen.show { display: block; }
+    .success-icon { width: 64px; height: 64px; background: #141414; border: 0.5px solid #2a2a2a; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 28px; color: #f0f0f0; }
+    .success-title { font-size: 22px; font-weight: 500; color: #f0f0f0; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+    .success-sub { font-size: 13px; color: #555; line-height: 1.7; max-width: 300px; margin: 0 auto 2rem; }
+    .success-entry { background: #141414; border: 0.5px solid #2a2a2a; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; }
+    .success-entry-label { font-size: 10px; letter-spacing: 2px; color: #444; text-transform: uppercase; margin-bottom: 4px; }
+    .success-entry-num { font-size: 28px; font-weight: 500; color: #f0f0f0; }
+    .success-close { background: transparent; border: 0.5px solid #2a2a2a; color: #555; padding: 0.85rem 2rem; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: all 0.2s; }
+    .success-close:hover { border-color: #555; color: #f0f0f0; }
+
+    /* FOOTER */
+    .footer { padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 0.5px solid #1a1a1a; margin-top: 0; }
+    .footer-logo { font-size: 14px; letter-spacing: 6px; color: #333; text-transform: uppercase; }
+    .footer-right { font-size: 11px; color: #2a2a2a; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="gobez_landing.html" class="logo">Gobez</a>
+    <div class="nav-right">
+      <a class="nav-link active" href="#">Shop</a>
+      <a class="nav-link" href="#">Creators</a>
+      <button class="cart-btn" onclick="openCheckout(null)">
+        <i class="ti ti-shopping-bag" aria-hidden="true"></i>
+        Cart
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item"><span>Selam B.</span> just won — 10,000 ETB</span>
+      <span class="ticker-item"><span>Drop #4</span> — Hoodie · 8 left</span>
+      <span class="ticker-item"><span>Abebe K.</span> just bought — Drop #3</span>
+      <span class="ticker-item"><span>73 / 100</span> — next winner soon</span>
+      <span class="ticker-item"><span>Creator 02</span> — new drop live</span>
+      <span class="ticker-item"><span>Selam B.</span> just won — 10,000 ETB</span>
+      <span class="ticker-item"><span>Drop #4</span> — Hoodie · 8 left</span>
+      <span class="ticker-item"><span>Abebe K.</span> just bought — Drop #3</span>
+      <span class="ticker-item"><span>73 / 100</span> — next winner soon</span>
+      <span class="ticker-item"><span>Creator 02</span> — new drop live</span>
+    </div>
+  </div>
+
+  <div class="reward-bar">
+    <span class="rb-label">Reward counter</span>
+    <div class="rb-track-wrap">
+      <div class="rb-track"><div class="rb-fill" id="rb-fill"></div></div>
+      <div class="rb-meta"><span><strong id="rb-sold">73</strong> / 100 bought</span><span><strong id="rb-left">27</strong> remaining</span></div>
+    </div>
+    <span class="rb-prize">10,000 ETB <span>next prize</span></span>
+  </div>
+
+  <div class="page-header">
+    <h1 class="page-title">All drops</h1>
+    <p class="page-sub">Buy any piece — every purchase enters you in the next reward.</p>
+  </div>
+
+  <div class="filters">
+    <span class="filter-label">Filter</span>
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('hoodie', this)">Hoodies</button>
+    <button class="filter-btn" onclick="filterProducts('cap', this)">Caps</button>
+    <button class="filter-btn" onclick="filterProducts('bag', this)">Bags</button>
+    <button class="filter-btn" onclick="filterProducts('tee', this)">Tees</button>
+    <div class="sort-wrap">
+      <select class="sort-select" onchange="sortProducts(this.value)">
+        <option value="default">Sort: Default</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="stock">Least stock first</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="shop-grid" id="shop-grid"></div>
+
+  <div class="footer">
+    <span class="footer-logo">Gobez</span>
+    <span class="footer-right">© 2025 · All rights reserved</span>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-title">Place your order</span>
+        <button class="modal-close" onclick="closeCheckout()" aria-label="Close"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <div id="checkout-form-wrap">
+          <div class="order-summary" id="order-summary">
+            <div class="order-thumb" id="order-thumb"></div>
+            <div class="order-info">
+              <p class="order-name" id="order-name">Product name</p>
+              <p class="order-creator" id="order-creator">Creator</p>
+            </div>
+            <span class="order-price" id="order-price">0 ETB</span>
+          </div>
+
+          <div class="form-section">
+            <p class="form-section-title">Your details</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First name</label>
+                <input class="form-input" type="text" placeholder="Abebe" id="f-first" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last name</label>
+                <input class="form-input" type="text" placeholder="Kebede" id="f-last" />
+              </div>
+            </div>
+            <div class="form-row full">
+              <div class="form-group">
+                <label class="form-label">Phone number</label>
+                <input class="form-input" type="tel" placeholder="+251 91 234 5678" id="f-phone" />
+              </div>
+            </div>
+            <div class="form-row full">
+              <div class="form-group">
+                <label class="form-label">Email (optional)</label>
+                <input class="form-input" type="email" placeholder="your@email.com" id="f-email" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <p class="form-section-title">Delivery address</p>
+            <div class="form-row full">
+              <div class="form-group">
+                <label class="form-label">City</label>
+                <select class="form-select" id="f-city">
+                  <option value="">Select city</option>
+                  <option>Addis Ababa</option>
+                  <option>Dire Dawa</option>
+                  <option>Mekelle</option>
+                  <option>Gondar</option>
+                  <option>Hawassa</option>
+                  <option>Bahir Dar</option>
+                  <option>Adama</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row full">
+              <div class="form-group">
+                <label class="form-label">Specific address / landmark</label>
+                <input class="form-input" type="text" placeholder="e.g. Bole, near Edna Mall" id="f-address" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section" id="size-section">
+            <p class="form-section-title">Size</p>
+            <div class="size-grid" id="size-grid">
+              <button class="size-btn" onclick="selectSize(this)">XS</button>
+              <button class="size-btn" onclick="selectSize(this)">S</button>
+              <button class="size-btn selected" onclick="selectSize(this)">M</button>
+              <button class="size-btn" onclick="selectSize(this)">L</button>
+              <button class="size-btn" onclick="selectSize(this)">XL</button>
+              <button class="size-btn" onclick="selectSize(this)">XXL</button>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <p class="form-section-title">Payment method</p>
+            <div class="payment-methods">
+              <div class="payment-option selected" onclick="selectPayment(this)">
+                <div class="payment-radio checked" id="pay-radio-0"></div>
+                <span class="payment-name">Telebirr</span>
+                <span class="payment-desc">+251 9XX XXX XXX</span>
+              </div>
+              <div class="payment-option" onclick="selectPayment(this)">
+                <div class="payment-radio" id="pay-radio-1"></div>
+                <span class="payment-name">CBE Birr</span>
+                <span class="payment-desc">Commercial Bank</span>
+              </div>
+              <div class="payment-option" onclick="selectPayment(this)">
+                <div class="payment-radio" id="pay-radio-2"></div>
+                <span class="payment-name">Bank transfer</span>
+                <span class="payment-desc">Manual transfer</span>
+              </div>
+              <div class="payment-option" onclick="selectPayment(this)">
+                <div class="payment-radio" id="pay-radio-3"></div>
+                <span class="payment-name">Pay on delivery</span>
+                <span class="payment-desc">Addis Ababa only</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-total">
+            <div class="total-row"><span>Item price</span><span id="tot-item">0 ETB</span></div>
+            <div class="total-row"><span>Delivery</span><span>50 ETB</span></div>
+            <div class="total-row final"><span>Total</span><span id="tot-final">0 ETB</span></div>
+          </div>
+
+          <div class="reward-notice">
+            <i class="ti ti-trophy" aria-hidden="true"></i>
+            <p>This purchase gives you <strong>1 entry</strong> in the next reward draw. When 100 pieces are sold, <strong>one buyer wins 10,000 ETB</strong> cash.</p>
+          </div>
+
+          <button class="submit-btn" onclick="submitOrder()">Confirm order</button>
+        </div>
+
+        <div class="success-screen" id="success-screen">
+          <div class="success-icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+          <p class="success-title">Order placed!</p>
+          <p class="success-sub">We'll confirm your order via phone within 24 hours. Get ready — you're now entered in the reward draw.</p>
+          <div class="success-entry">
+            <p class="success-entry-label">Your reward entry</p>
+            <p class="success-entry-num" id="entry-num">#74</p>
+          </div>
+          <button class="success-close" onclick="closeCheckout()">Back to shop</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const products = [
+    { id:1, name:'Classic hoodie', creator:'Creator 01', price:850, category:'hoodie', stock:8, icon:'ti-shirt', badge:'live' },
+    { id:2, name:'Street tote', creator:'Creator 02', price:450, category:'bag', stock:14, icon:'ti-backpack', badge:'live' },
+    { id:3, name:'Gobez cap', creator:'Creator 03', price:350, category:'cap', stock:21, icon:'ti-cap', badge:'new' },
+    { id:4, name:'Oversized tee', creator:'Creator 01', price:650, category:'tee', stock:5, icon:'ti-shirt', badge:'live' },
+    { id:5, name:'Cargo tote', creator:'Creator 04', price:500, category:'bag', stock:30, icon:'ti-backpack', badge:'new' },
+    { id:6, name:'Snapback cap', creator:'Creator 02', price:400, category:'cap', stock:3, icon:'ti-cap', badge:'live' },
+    { id:7, name:'Premium hoodie', creator:'Creator 05', price:950, category:'hoodie', stock:12, icon:'ti-shirt', badge:'new' },
+    { id:8, name:'Classic tee', creator:'Creator 03', price:550, category:'tee', stock:25, icon:'ti-shirt', badge:'live' },
+  ];
+
+  let filtered = [...products];
+  let currentProduct = null;
+  let cartCount = 0;
+  let entryNumber = 73;
+
+  function renderGrid(items) {
+    const grid = document.getElementById('shop-grid');
+    if(items.length === 0) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><i class="ti ti-package-off"></i><p>No drops in this category yet</p></div>';
+      return;
+    }
+    grid.innerHTML = items.map(p => {
+      const stockPct = Math.round((p.stock / 30) * 100);
+      const badgeClass = p.badge === 'live' ? 'badge-live' : p.badge === 'new' ? 'badge-new' : 'badge-sold';
+      const stockLabel = p.stock <= 5 ? p.stock + ' left' : p.stock + ' available';
+      const stockClass = p.stock <= 5 ? '' : 'plenty';
+      return `
+        <div class="product-card" onclick="openCheckout(${p.id})">
+          <div class="card-img">
+            <i class="ti ${p.icon}" aria-hidden="true"></i>
+            <span class="card-badge ${badgeClass}">${p.badge}</span>
+            <button class="card-cta" onclick="event.stopPropagation();openCheckout(${p.id})">Buy now</button>
+            <div class="card-stock-bar"><div class="card-stock-fill" style="width:${stockPct}%"></div></div>
+          </div>
+          <div class="card-body">
+            <p class="card-creator">${p.creator}</p>
+            <p class="card-name">${p.name}</p>
+            <div class="card-footer">
+              <span class="card-price">${p.price.toLocaleString()} ETB</span>
+              <span class="card-left ${stockClass}">${stockLabel}</span>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filtered = cat === 'all' ? [...products] : products.filter(p => p.category === cat);
+    renderGrid(filtered);
+  }
+
+  function sortProducts(val) {
+    if(val === 'price-low') filtered.sort((a,b) => a.price - b.price);
+    else if(val === 'price-high') filtered.sort((a,b) => b.price - a.price);
+    else if(val === 'stock') filtered.sort((a,b) => a.stock - b.stock);
+    else filtered = [...products].filter(p => filtered.some(f => f.id === p.id));
+    renderGrid(filtered);
+  }
+
+  function openCheckout(productId) {
+    if(productId) {
+      currentProduct = products.find(p => p.id === productId);
+    } else {
+      currentProduct = products[0];
+    }
+    document.getElementById('order-thumb').innerHTML = `<i class="ti ${currentProduct.icon}" aria-hidden="true"></i>`;
+    document.getElementById('order-name').textContent = currentProduct.name;
+    document.getElementById('order-creator').textContent = currentProduct.creator;
+    document.getElementById('order-price').textContent = currentProduct.price.toLocaleString() + ' ETB';
+    document.getElementById('tot-item').textContent = currentProduct.price.toLocaleString() + ' ETB';
+    document.getElementById('tot-final').textContent = (currentProduct.price + 50).toLocaleString() + ' ETB';
+    const sizeSection = document.getElementById('size-section');
+    sizeSection.style.display = currentProduct.category === 'bag' ? 'none' : 'block';
+    document.getElementById('checkout-form-wrap').style.display = 'block';
+    document.getElementById('success-screen').classList.remove('show');
+    document.getElementById('modal-title').textContent = 'Place your order';
+    document.getElementById('overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckout() {
+    document.getElementById('overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if(e.target === document.getElementById('overlay')) closeCheckout();
+  }
+
+  function selectSize(btn) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function selectPayment(option) {
+    document.querySelectorAll('.payment-option').forEach(o => {
+      o.classList.remove('selected');
+      o.querySelector('.payment-radio').classList.remove('checked');
+    });
+    option.classList.add('selected');
+    option.querySelector('.payment-radio').classList.add('checked');
+  }
+
+  function submitOrder() {
+    const first = document.getElementById('f-first').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const city = document.getElementById('f-city').value;
+    const address = document.getElementById('f-address').value.trim();
+    if(!first || !phone || !city || !address) {
+      alert('Please fill in your name, phone, city and address.');
+      return;
+    }
+    entryNumber++;
+    cartCount++;
+    document.getElementById('cart-count').textContent = cartCount;
+    document.getElementById('entry-num').textContent = '#' + entryNumber;
+    document.getElementById('rb-sold').textContent = entryNumber;
+    document.getElementById('rb-left').textContent = 100 - entryNumber;
+    document.getElementById('rb-fill').style.width = entryNumber + '%';
+    document.getElementById('checkout-form-wrap').style.display = 'none';
+    document.getElementById('success-screen').classList.add('show');
+    document.getElementById('modal-title').textContent = 'Order confirmed';
+  }
+
+  renderGrid(products);
+  document.getElementById('rb-fill').style.width = '73%';
+
+  let sold = 73;
+  setInterval(() => {
+    if(sold >= 99) return;
+    sold++;
+    document.getElementById('rb-sold').textContent = sold;
+    document.getElementById('rb-left').textContent = 100 - sold;
+    document.getElementById('rb-fill').style.width = sold + '%';
+  }, 15000);
+</script>
+</body>
+</html>

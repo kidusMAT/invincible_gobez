@@ -1,0 +1,19 @@
+🎉 Congratulations! You're a Winner! - Gobez
+
+Dear {{ order.first_name }},
+
+Amazing news! You've been selected as the winner for Batch #{{ winner.batch_number }}.
+
+Prize Details:
+- Prize Amount: {{ winner.prize_amount }} ETB
+- Winning Order: #{{ order.id }}
+- Product: {% for item in order.items.all %}{{ item.product.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+
+Our team will contact you within 24-48 hours to arrange the prize payment.
+Please ensure your phone number ({{ order.phone }}) is active.
+
+Thank you for being part of the Gobez community!
+
+Wear it. Win big.
+
+The Gobez Team

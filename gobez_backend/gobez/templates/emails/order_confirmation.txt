@@ -1,0 +1,29 @@
+Order Confirmation - Gobez
+
+Order #{{ order.id }}
+
+Thank you for your order!
+
+Order Details:
+- Customer: {{ order.first_name }} {{ order.last_name }}
+- Phone: {{ order.phone }}
+- City: {{ order.city }}
+- Address: {{ order.address }}
+
+Items:
+{% for item in order_items %}
+- {{ item.product.name }} ({{ item.quantity }}x) - {{ item.price }} ETB each
+{% endfor %}
+
+Subtotal: {{ order.subtotal }} ETB
+Delivery: {{ order.delivery_fee }} ETB
+Total: {{ order.total }} ETB
+
+Payment Method: {{ order.get_payment_method_display }}
+
+Reward Entry: #{{ order.reward_entry }} in Batch #{{ order.batch_number }}
+Every 100 pieces sold, one buyer wins 10,000 ETB cash!
+
+Track your order at: {{ frontend_url }}/track/{{ order.id }}
+
+Thank you for shopping with Gobez!

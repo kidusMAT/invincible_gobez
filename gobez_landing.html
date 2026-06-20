@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gobez — Wear it. Win big.</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #080808; color: #f0f0f0; font-family: system-ui, -apple-system, sans-serif; }
+
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-bottom: 0.5px solid #1e1e1e; }
+    .logo { font-size: 20px; font-weight: 500; letter-spacing: 8px; color: #f0f0f0; text-transform: uppercase; }
+    .nav-right { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-link { font-size: 12px; color: #555; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; text-decoration: none; }
+    .live-badge { background: #ff3b3b; color: #fff; font-size: 10px; letter-spacing: 2px; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; font-weight: 500; animation: pulse-badge 1.5s infinite; }
+    @keyframes pulse-badge { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+    .ticker { background: #111; border-bottom: 0.5px solid #1e1e1e; overflow: hidden; padding: 0.6rem 0; }
+    .ticker-inner { display: flex; gap: 3rem; white-space: nowrap; animation: scroll-ticker 18s linear infinite; }
+    .ticker-item { font-size: 11px; letter-spacing: 2px; color: #444; text-transform: uppercase; flex-shrink: 0; }
+    .ticker-item span { color: #f0f0f0; }
+    @keyframes scroll-ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    .hero { padding: 3.5rem 2rem 2.5rem; text-align: center; border-bottom: 0.5px solid #1a1a1a; }
+    .drop-tag { display: inline-block; border: 0.5px solid #2a2a2a; font-size: 11px; letter-spacing: 3px; color: #666; text-transform: uppercase; padding: 6px 16px; border-radius: 2px; margin-bottom: 2rem; }
+    .drop-tag span { color: #ff3b3b; }
+    .hero-title { font-size: 52px; font-weight: 500; letter-spacing: -2px; color: #f0f0f0; line-height: 1.05; margin-bottom: 1rem; }
+    .hero-title em { color: #333; font-style: normal; }
+    .hero-sub { font-size: 14px; color: #555; max-width: 380px; margin: 0 auto 2.5rem; line-height: 1.8; }
+
+    .reward-live { background: #0f0f0f; border: 0.5px solid #2a2a2a; border-radius: 12px; padding: 1.75rem; max-width: 400px; margin: 0 auto 2.5rem; }
+    .reward-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .reward-top-label { font-size: 11px; letter-spacing: 3px; color: #555; text-transform: uppercase; }
+    .countdown { display: flex; gap: 8px; }
+    .cd-unit { text-align: center; }
+    .cd-num { font-size: 18px; font-weight: 500; color: #f0f0f0; display: block; background: #1a1a1a; padding: 4px 8px; border-radius: 2px; min-width: 36px; }
+    .cd-label { font-size: 9px; color: #444; letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; display: block; }
+
+    .progress-track { background: #1a1a1a; border-radius: 2px; height: 4px; width: 100%; margin-bottom: 0.6rem; overflow: hidden; }
+    .progress-fill { background: #f0f0f0; border-radius: 2px; height: 4px; width: 73%; transition: width 1.5s ease; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: #444; margin-bottom: 1.25rem; }
+    .progress-meta strong { color: #f0f0f0; }
+    .reward-bottom { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 1rem; border-top: 0.5px solid #1e1e1e; }
+    .prize-label { font-size: 10px; letter-spacing: 2px; color: #444; text-transform: uppercase; margin-bottom: 4px; }
+    .prize-amount { font-size: 36px; font-weight: 500; color: #f0f0f0; letter-spacing: -1px; }
+    .prize-sub { font-size: 11px; color: #444; letter-spacing: 1px; }
+    .entries-pill { background: #1a1a1a; border: 0.5px solid #2a2a2a; border-radius: 2px; padding: 8px 14px; text-align: center; }
+    .entries-num { font-size: 20px; font-weight: 500; color: #f0f0f0; display: block; }
+    .entries-label { font-size: 10px; color: #444; letter-spacing: 1px; text-transform: uppercase; }
+
+    .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white { background: #f0f0f0; color: #080808; border: none; padding: 0.9rem 2rem; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; font-weight: 500; transition: background 0.2s; }
+    .btn-white:hover { background: #ccc; }
+    .btn-ghost { background: transparent; color: #555; border: 0.5px solid #2a2a2a; padding: 0.9rem 2rem; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+    .btn-ghost:hover { border-color: #555; color: #f0f0f0; }
+
+    .section { padding: 2rem; border-bottom: 0.5px solid #1a1a1a; }
+    .section-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .section-label { font-size: 11px; letter-spacing: 3px; color: #444; text-transform: uppercase; }
+    .section-action { font-size: 11px; color: #555; letter-spacing: 1px; cursor: pointer; }
+
+    .wins-list { display: flex; flex-direction: column; border: 0.5px solid #1e1e1e; border-radius: 8px; overflow: hidden; }
+    .win-row { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1rem; border-bottom: 0.5px solid #141414; background: #0c0c0c; transition: background 0.2s; }
+    .win-row:last-child { border-bottom: none; }
+    .win-row:hover { background: #111; }
+    .win-left { display: flex; align-items: center; gap: 12px; }
+    .win-avatar { width: 32px; height: 32px; border-radius: 50%; background: #1a1a1a; border: 0.5px solid #2a2a2a; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #555; font-weight: 500; }
+    .win-name { font-size: 13px; color: #ccc; }
+    .win-item { font-size: 11px; color: #444; margin-top: 2px; letter-spacing: 1px; }
+    .win-amount { font-size: 14px; font-weight: 500; color: #f0f0f0; }
+    .win-time { font-size: 10px; color: #333; margin-top: 2px; text-align: right; }
+
+    .drops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: #1a1a1a; border: 0.5px solid #1a1a1a; border-radius: 8px; overflow: hidden; }
+    .drop-card { background: #0c0c0c; padding: 1.25rem 1rem; cursor: pointer; transition: background 0.2s; }
+    .drop-card:hover { background: #111; }
+    .drop-img { width: 100%; aspect-ratio: 1; background: #141414; border-radius: 2px; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center; font-size: 32px; color: #2a2a2a; }
+    .drop-creator { font-size: 10px; color: #444; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .drop-name { font-size: 13px; color: #ccc; margin-bottom: 6px; }
+    .drop-price { font-size: 13px; font-weight: 500; color: #f0f0f0; }
+    .drop-stock { font-size: 10px; color: #ff3b3b; letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
+
+    .signup-section { padding: 3rem 2rem; text-align: center; }
+    .signup-title { font-size: 32px; font-weight: 500; color: #f0f0f0; letter-spacing: -1px; margin-bottom: 0.5rem; }
+    .signup-sub { font-size: 13px; color: #444; margin-bottom: 2rem; line-height: 1.7; }
+    .input-row { display: flex; max-width: 360px; margin: 0 auto 1rem; }
+    .email-in { flex: 1; background: #111; border: 0.5px solid #2a2a2a; color: #f0f0f0; padding: 0.85rem 1rem; font-size: 13px; border-radius: 2px 0 0 2px; outline: none; }
+    .email-in::placeholder { color: #333; }
+    .email-in:focus { border-color: #444; }
+    .email-btn { background: #f0f0f0; color: #080808; border: none; padding: 0.85rem 1.25rem; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border-radius: 0 2px 2px 0; font-weight: 500; }
+    .social-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .social-btn { background: #111; border: 0.5px solid #1e1e1e; color: #444; padding: 8px 16px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: color 0.2s, border-color 0.2s; text-decoration: none; }
+    .social-btn:hover { color: #f0f0f0; border-color: #333; }
+
+    .footer { padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 0.5px solid #1a1a1a; }
+    .footer-logo { font-size: 14px; letter-spacing: 6px; color: #333; text-transform: uppercase; }
+    .footer-right { font-size: 11px; color: #2a2a2a; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="logo">Gobez</div>
+    <div class="nav-right">
+      <a class="nav-link" href="#">Drops</a>
+      <a class="nav-link" href="#">Creators</a>
+      <span class="live-badge">Live</span>
+    </div>
+  </nav>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item"><span>Selam B.</span> just won — 10,000 ETB</span>
+      <span class="ticker-item"><span>Drop #4</span> — Hoodie · 8 left</span>
+      <span class="ticker-item"><span>Abebe K.</span> just bought — Drop #3</span>
+      <span class="ticker-item"><span>73 / 100</span> — next winner soon</span>
+      <span class="ticker-item"><span>Creator 02</span> — new drop live</span>
+      <span class="ticker-item"><span>Selam B.</span> just won — 10,000 ETB</span>
+      <span class="ticker-item"><span>Drop #4</span> — Hoodie · 8 left</span>
+      <span class="ticker-item"><span>Abebe K.</span> just bought — Drop #3</span>
+      <span class="ticker-item"><span>73 / 100</span> — next winner soon</span>
+      <span class="ticker-item"><span>Creator 02</span> — new drop live</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="drop-tag">Drop #4 — <span>27 spots left</span></div>
+    <h1 class="hero-title">Wear it.<br><em>Win</em> big.</h1>
+    <p class="hero-sub">Premium streetwear from Ethiopia's creators. Every 100 pieces sold, one buyer wins cash.</p>
+
+    <div class="reward-live">
+      <div class="reward-top">
+        <span class="reward-top-label">Next reward in</span>
+        <div class="countdown">
+          <div class="cd-unit"><span class="cd-num" id="cd-h">02</span><span class="cd-label">hrs</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd-m">47</span><span class="cd-label">min</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd-s">33</span><span class="cd-label">sec</span></div>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="pbar"></div></div>
+      <div class="progress-meta">
+        <span><strong id="sold-num">73</strong> bought</span>
+        <span><strong id="left-num">27</strong> remaining</span>
+      </div>
+      <div class="reward-bottom">
+        <div>
+          <p class="prize-label">Cash prize</p>
+          <p class="prize-amount">10,000 ETB</p>
+          <p class="prize-sub">one random buyer wins</p>
+        </div>
+        <div class="entries-pill">
+          <span class="entries-num" id="entry-count">73</span>
+          <span class="entries-label">entries</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn-white">Shop now</button>
+      <button class="btn-ghost">For creators</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-hdr">
+      <span class="section-label">Recent winners</span>
+      <span class="section-action">View all</span>
+    </div>
+    <div class="wins-list">
+      <div class="win-row">
+        <div class="win-left">
+          <div class="win-avatar">SB</div>
+          <div><p class="win-name">Selam B.</p><p class="win-item">Drop #3 · Hoodie</p></div>
+        </div>
+        <div><p class="win-amount">10,000 ETB</p><p class="win-time">2 hrs ago</p></div>
+      </div>
+      <div class="win-row">
+        <div class="win-left">
+          <div class="win-avatar">AK</div>
+          <div><p class="win-name">Abebe K.</p><p class="win-item">Drop #2 · Cap</p></div>
+        </div>
+        <div><p class="win-amount">10,000 ETB</p><p class="win-time">1 day ago</p></div>
+      </div>
+      <div class="win-row">
+        <div class="win-left">
+          <div class="win-avatar">MT</div>
+          <div><p class="win-name">Marta T.</p><p class="win-item">Drop #1 · Tote bag</p></div>
+        </div>
+        <div><p class="win-amount">10,000 ETB</p><p class="win-time">3 days ago</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-hdr">
+      <span class="section-label">Live drops</span>
+      <span class="section-action">All drops</span>
+    </div>
+    <div class="drops-grid">
+      <div class="drop-card">
+        <div class="drop-img"><i class="ti ti-shirt" aria-hidden="true"></i></div>
+        <p class="drop-creator">Creator 01</p>
+        <p class="drop-name">Classic hoodie</p>
+        <p class="drop-price">850 ETB</p>
+        <p class="drop-stock">8 left</p>
+      </div>
+      <div class="drop-card">
+        <div class="drop-img"><i class="ti ti-backpack" aria-hidden="true"></i></div>
+        <p class="drop-creator">Creator 02</p>
+        <p class="drop-name">Street tote</p>
+        <p class="drop-price">450 ETB</p>
+        <p class="drop-stock">14 left</p>
+      </div>
+      <div class="drop-card">
+        <div class="drop-img"><i class="ti ti-cap" aria-hidden="true"></i></div>
+        <p class="drop-creator">Creator 03</p>
+        <p class="drop-name">Gobez cap</p>
+        <p class="drop-price">350 ETB</p>
+        <p class="drop-stock">21 left</p>
+      </div>
+      <div class="drop-card">
+        <div class="drop-img"><i class="ti ti-plus" aria-hidden="true"></i></div>
+        <p class="drop-creator">Your brand</p>
+        <p class="drop-name">Drop your merch</p>
+        <p class="drop-price" style="color:#444">Join Gobez</p>
+        <p class="drop-stock" style="color:#333">Open spots</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="signup-section">
+    <p class="signup-title">Never miss a drop</p>
+    <p class="signup-sub">Get notified when new drops go live<br>and when the reward counter is close to 100.</p>
+    <div class="input-row">
+      <input class="email-in" type="email" placeholder="your@email.com" />
+      <button class="email-btn">Notify me</button>
+    </div>
+    <div class="social-row">
+      <a class="social-btn" href="#"><i class="ti ti-brand-tiktok" aria-hidden="true"></i> TikTok</a>
+      <a class="social-btn" href="#"><i class="ti ti-brand-telegram" aria-hidden="true"></i> Telegram</a>
+      <a class="social-btn" href="#"><i class="ti ti-brand-instagram" aria-hidden="true"></i> Instagram</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-logo">Gobez</span>
+    <span class="footer-right">© 2025 · All rights reserved</span>
+  </div>
+
+  <script>
+    document.getElementById('pbar').style.width = '73%';
+
+    let secs = 2*3600 + 47*60 + 33;
+    function tick() {
+      if (secs <= 0) return;
+      secs--;
+      const h = Math.floor(secs / 3600);
+      const m = Math.floor((secs % 3600) / 60);
+      const s = secs % 60;
+      document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(tick, 1000);
+
+    let sold = 73;
+    function addSale() {
+      if (sold >= 99) return;
+      sold++;
+      document.getElementById('sold-num').textContent = sold;
+      document.getElementById('left-num').textContent = 100 - sold;
+      document.getElementById('entry-count').textContent = sold;
+      document.getElementById('pbar').style.width = sold + '%';
+    }
+    setInterval(addSale, 12000);
+  </script>
+
+</body>
+</html>
